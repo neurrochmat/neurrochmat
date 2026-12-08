@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 252" width="100%" role="img" aria-label="Current Focus - Ideas taking shape">
+
+  <defs>
+    <linearGradient id="focus-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090e1a" />
+      <stop offset="55%" stop-color="#0b1120" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="focus-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45" />
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.35" />
+    </linearGradient>
+    <radialGradient id="focus-glow-cyan" cx="15%" cy="15%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="focus-glow-violet" cx="88%" cy="18%" r="52%">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="focus-glow-emerald" cx="82%" cy="92%" r="48%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.13" />
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="focus-accent-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#818cf8" />
+      <stop offset="100%" stop-color="#34d399" />
+    </linearGradient>
+  </defs>
+  <style>
+    .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.95; }
+      50% { opacity: 0.45; }
+    }
+    .pulse { animation: pulseGlow 3.2s ease-in-out infinite; }
+  </style>
+  <rect x="0.75" y="0.75" width="898.5" height="250.5" rx="18" fill="url(#focus-bg)" stroke="url(#focus-border)" stroke-width="1.5" />
+  <rect x="1" y="1" width="898" height="250" rx="18" fill="url(#focus-glow-cyan)" />
+  <rect x="1" y="1" width="898" height="250" rx="18" fill="url(#focus-glow-violet)" />
+  <rect x="1" y="1" width="898" height="250" rx="18" fill="url(#focus-glow-emerald)" />
+  <text x="34" y="38" class="mono" font-size="11" font-weight="700" letter-spacing="1.8" fill="#38bdf8">CURRENT FOCUS</text>
+  <text x="34" y="68" class="sans" font-size="23" font-weight="800" fill="#f8fafc">Ideas taking shape</text>
+  <text x="866" y="64" text-anchor="end" class="mono" font-size="11" fill="#64748b">4 CORE DOMAINS</text>
+  <rect x="34" y="92" width="408" height="64" rx="12" fill="#111827" fill-opacity="0.85" stroke="#1e293b" stroke-width="1" />
+  <rect x="34" y="104" width="3.5" height="40" rx="2" fill="#38bdf8" />
+  <text x="52" y="118" class="mono" font-size="11" font-weight="700" fill="#38bdf8">01</text>
+  <text x="76" y="118" class="sans" font-size="14.5" font-weight="700" fill="#f1f5f9">Fullstack Web &amp; Mobile</text>
+  <text x="52" y="139" class="mono" font-size="11.5" fill="#94a3b8">Laravel 13 · Next.js 16 · TypeScript · Flutter</text>
+  <rect x="458" y="92" width="408" height="64" rx="12" fill="#111827" fill-opacity="0.85" stroke="#1e293b" stroke-width="1" />
+  <rect x="458" y="104" width="3.5" height="40" rx="2" fill="#a78bfa" />
+  <text x="476" y="118" class="mono" font-size="11" font-weight="700" fill="#a78bfa">02</text>
+  <text x="500" y="118" class="sans" font-size="14.5" font-weight="700" fill="#f1f5f9">Applied AI, LLM &amp; Edge ML</text>
+  <text x="476" y="139" class="mono" font-size="11.5" fill="#94a3b8">RAG · AI Agents · TensorFlow Lite · Automation Bots</text>
+  <rect x="34" y="168" width="408" height="64" rx="12" fill="#111827" fill-opacity="0.85" stroke="#1e293b" stroke-width="1" />
+  <rect x="34" y="180" width="3.5" height="40" rx="2" fill="#34d399" />
+  <text x="52" y="194" class="mono" font-size="11" font-weight="700" fill="#34d399">03</text>
+  <text x="76" y="194" class="sans" font-size="14.5" font-weight="700" fill="#f1f5f9">Cloud, Kubernetes &amp; IoT</text>
+  <text x="52" y="215" class="mono" font-size="11.5" fill="#94a3b8">Docker · Kubernetes · Azure VM · GCP · ESP32</text>
+  <rect x="458" y="168" width="408" height="64" rx="12" fill="#111827" fill-opacity="0.85" stroke="#1e293b" stroke-width="1" />
+  <rect x="458" y="180" width="3.5" height="40" rx="2" fill="#818cf8" />
+  <text x="476" y="194" class="mono" font-size="11" font-weight="700" fill="#818cf8">04</text>
+  <text x="500" y="194" class="sans" font-size="14.5" font-weight="700" fill="#f1f5f9">Enterprise &amp; Realtime Systems</text>
+  <text x="476" y="215" class="mono" font-size="11.5" fill="#94a3b8">REST APIs · RBAC · Payment Webhooks · WebSockets</text>
+</svg>

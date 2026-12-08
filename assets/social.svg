@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 140" width="100%" role="img" aria-label="Open Channel - Build the next chapter">
+
+  <defs>
+    <linearGradient id="social-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090e1a" />
+      <stop offset="55%" stop-color="#0b1120" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="social-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45" />
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.35" />
+    </linearGradient>
+    <radialGradient id="social-glow-cyan" cx="15%" cy="15%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="social-glow-violet" cx="88%" cy="18%" r="52%">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="social-glow-emerald" cx="82%" cy="92%" r="48%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.13" />
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="social-accent-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#818cf8" />
+      <stop offset="100%" stop-color="#34d399" />
+    </linearGradient>
+  </defs>
+  <style>
+    .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.95; }
+      50% { opacity: 0.45; }
+    }
+    .pulse { animation: pulseGlow 3.2s ease-in-out infinite; }
+  </style>
+  <rect x="0.75" y="0.75" width="898.5" height="138.5" rx="18" fill="url(#social-bg)" stroke="url(#social-border)" stroke-width="1.5" />
+  <rect x="1" y="1" width="898" height="138" rx="18" fill="url(#social-glow-cyan)" />
+  <rect x="1" y="1" width="898" height="138" rx="18" fill="url(#social-glow-violet)" />
+  <rect x="1" y="1" width="898" height="138" rx="18" fill="url(#social-glow-emerald)" />
+  <text x="36" y="40" class="mono" font-size="11" font-weight="700" letter-spacing="1.8" fill="#34d399">OPEN CHANNEL</text>
+  <text x="36" y="76" class="sans" font-size="24" font-weight="800" fill="#f8fafc">Build the next chapter</text>
+  <text x="36" y="106" class="sans" font-size="13.5" fill="#94a3b8">Available for Full-time, Contract &amp; Freelance · neurrochmat6@gmail.com</text>
+
+  <rect x="650" y="48" width="214" height="44" rx="22" fill="#111827" stroke="url(#social-accent-line)" stroke-width="1.5" />
+  <text x="757" y="74.5" text-anchor="middle" class="mono" font-size="12" font-weight="700" letter-spacing="0.8" fill="#f8fafc">EXPLORE PORTFOLIO →</text>
+</svg>

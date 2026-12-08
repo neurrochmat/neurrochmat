@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 356" width="100%" role="img" aria-label="Experience and Launch Sequence">
+
+  <defs>
+    <linearGradient id="timeline-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090e1a" />
+      <stop offset="55%" stop-color="#0b1120" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="timeline-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45" />
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.35" />
+    </linearGradient>
+    <radialGradient id="timeline-glow-cyan" cx="15%" cy="15%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="timeline-glow-violet" cx="88%" cy="18%" r="52%">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="timeline-glow-emerald" cx="82%" cy="92%" r="48%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.13" />
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="timeline-accent-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#818cf8" />
+      <stop offset="100%" stop-color="#34d399" />
+    </linearGradient>
+  </defs>
+  <style>
+    .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.95; }
+      50% { opacity: 0.45; }
+    }
+    .pulse { animation: pulseGlow 3.2s ease-in-out infinite; }
+  </style>
+  <rect x="0.75" y="0.75" width="898.5" height="354.5" rx="18" fill="url(#timeline-bg)" stroke="url(#timeline-border)" stroke-width="1.5" />
+  <rect x="1" y="1" width="898" height="354" rx="18" fill="url(#timeline-glow-cyan)" />
+  <rect x="1" y="1" width="898" height="354" rx="18" fill="url(#timeline-glow-violet)" />
+  <rect x="1" y="1" width="898" height="354" rx="18" fill="url(#timeline-glow-emerald)" />
+  <text x="34" y="38" class="mono" font-size="11" font-weight="700" letter-spacing="1.8" fill="#34d399">EXPERIENCE &amp; LAUNCH SEQUENCE</text>
+  <text x="34" y="68" class="sans" font-size="23" font-weight="800" fill="#f8fafc">Where the work went next</text>
+
+  <line x1="48" y1="118" x2="48" y2="304" stroke="url(#timeline-accent-line)" stroke-opacity="0.55" stroke-width="2" />
+  <circle cx="48" cy="118" r="6" fill="#0b1120" stroke="#38bdf8" stroke-width="2.5" />
+  <circle cx="48" cy="118" r="2.2" fill="#38bdf8" />
+  <rect x="72" y="94" width="794" height="52" rx="10" fill="#111827" fill-opacity="0.82" stroke="#1e293b" stroke-width="1" />
+  <text x="88" y="114" class="mono" font-size="10.5" font-weight="700" fill="#38bdf8">01  /  MAR – AUG 2026</text>
+  <text x="278" y="114" class="sans" font-size="13.5" font-weight="700" fill="#f1f5f9">SentraKriya Platform &amp; Polines Graduation (GPA 3.87 · Cum Laude)</text>
+  <text x="88" y="134" class="sans" font-size="11.8" fill="#94a3b8">Architected decoupled Laravel 13 + Next.js 16 marketplace with AI/RAG, Xendit Escrow &amp; Docker.</text>
+  <circle cx="48" cy="180" r="6" fill="#0b1120" stroke="#818cf8" stroke-width="2.5" />
+  <circle cx="48" cy="180" r="2.2" fill="#818cf8" />
+  <rect x="72" y="156" width="794" height="52" rx="10" fill="#111827" fill-opacity="0.82" stroke="#1e293b" stroke-width="1" />
+  <text x="88" y="176" class="mono" font-size="10.5" font-weight="700" fill="#818cf8">02  /  AUG – DEC 2025</text>
+  <text x="278" y="176" class="sans" font-size="13.5" font-weight="700" fill="#f1f5f9">Fullstack Developer Intern · PT Citiasia International</text>
+  <text x="88" y="196" class="sans" font-size="11.8" fill="#94a3b8">Built Smart Village Ecosystem (Leaflet GIS) &amp; Sirkular App (RBAC, Midtrans Snap, Azure VM).</text>
+  <circle cx="48" cy="242" r="6" fill="#0b1120" stroke="#a78bfa" stroke-width="2.5" />
+  <circle cx="48" cy="242" r="2.2" fill="#a78bfa" />
+  <rect x="72" y="218" width="794" height="52" rx="10" fill="#111827" fill-opacity="0.82" stroke="#1e293b" stroke-width="1" />
+  <text x="88" y="238" class="mono" font-size="10.5" font-weight="700" fill="#a78bfa">03  /  FEB – MAR 2025</text>
+  <text x="278" y="238" class="sans" font-size="13.5" font-weight="700" fill="#f1f5f9">Automation Bot Developer (Freelance) · PT Violet Global Indonesia</text>
+  <text x="88" y="258" class="sans" font-size="11.8" fill="#94a3b8">Engineered Python &amp; JavaScript workflow automation bots and REST API integrations.</text>
+  <circle cx="48" cy="304" r="6" fill="#0b1120" stroke="#34d399" stroke-width="2.5" />
+  <circle cx="48" cy="304" r="2.2" fill="#34d399" />
+  <rect x="72" y="280" width="794" height="52" rx="10" fill="#111827" fill-opacity="0.82" stroke="#1e293b" stroke-width="1" />
+  <text x="88" y="300" class="mono" font-size="10.5" font-weight="700" fill="#34d399">04  /  DEC 2023 – JUN 2026</text>
+  <text x="278" y="300" class="sans" font-size="13.5" font-weight="700" fill="#f1f5f9">Human Resource Development · Korps Sukarela PMI Semarang</text>
+  <text x="88" y="320" class="sans" font-size="11.8" fill="#94a3b8">Coordinated volunteer mobilization, capacity-building training, and humanitarian aid missions.</text>
+</svg>
