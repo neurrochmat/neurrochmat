@@ -17,49 +17,55 @@ function medianChannel(values) {
 }
 
 /**
- * Detect plain border-connected background pixels using flood fill from border median color.
- * Returns a Uint8Array mask (1 = background, 0 = foreground).
+ * Detect plain border-connected background pixels using flood fill from upper-border median color.
+ * Sampling top row + upper-half side borders cleanly isolates studio backgrounds without clipping shoulders.
  */
 function detectBackground(pixels, width, height) {
   const bgMask = new Uint8Array(width * height);
-  const borderPixels = [];
+  const samplePixels = [];
+  const allBorderPixels = [];
 
   for (let x = 0; x < width; x++) {
-    borderPixels.push(x);
-    borderPixels.push((height - 1) * width + x);
+    samplePixels.push(x);
+    allBorderPixels.push(x);
+    allBorderPixels.push((height - 1) * width + x);
   }
+  const upperLimit = Math.floor(height * 0.55);
   for (let y = 1; y < height - 1; y++) {
-    borderPixels.push(y * width);
-    borderPixels.push(y * width + (width - 1));
+    const left = y * width;
+    const right = y * width + (width - 1);
+    allBorderPixels.push(left, right);
+    if (y < upperLimit) {
+      samplePixels.push(left, right);
+    }
   }
 
   const rs = [];
   const gs = [];
   const bs = [];
-  for (const idx of borderPixels) {
+  for (const idx of samplePixels) {
     rs.push(pixels[idx * 3]);
     gs.push(pixels[idx * 3 + 1]);
     bs.push(pixels[idx * 3 + 2]);
   }
   const bgColor = [medianChannel(rs), medianChannel(gs), medianChannel(bs)];
 
-  // Check if border has a reasonably consistent plain color
-  let closeBorderCount = 0;
-  for (const idx of borderPixels) {
+  let closeCount = 0;
+  for (const idx of samplePixels) {
     const rgb = [pixels[idx * 3], pixels[idx * 3 + 1], pixels[idx * 3 + 2]];
-    if (colorDist(rgb, bgColor) <= 52) closeBorderCount++;
+    if (colorDist(rgb, bgColor) <= 55) closeCount++;
   }
 
-  if (closeBorderCount / borderPixels.length < 0.35) {
+  if (closeCount / samplePixels.length < 0.35) {
     return bgMask;
   }
 
   const queue = [];
   const visited = new Uint8Array(width * height);
 
-  for (const idx of borderPixels) {
+  for (const idx of allBorderPixels) {
     const rgb = [pixels[idx * 3], pixels[idx * 3 + 1], pixels[idx * 3 + 2]];
-    if (colorDist(rgb, bgColor) <= 46) {
+    if (colorDist(rgb, bgColor) <= 55) {
       visited[idx] = 1;
       bgMask[idx] = 1;
       queue.push(idx);
@@ -85,7 +91,7 @@ function detectBackground(pixels, width, height) {
       if (visited[nIdx]) continue;
       visited[nIdx] = 1;
       const rgb = [pixels[nIdx * 3], pixels[nIdx * 3 + 1], pixels[nIdx * 3 + 2]];
-      if (colorDist(rgb, bgColor) <= 44) {
+      if (colorDist(rgb, bgColor) <= 55) {
         bgMask[nIdx] = 1;
         bgCount++;
         queue.push(nIdx);
@@ -93,7 +99,6 @@ function detectBackground(pixels, width, height) {
     }
   }
 
-  // Safety: if flood fill ate almost everything, fall back to keeping the whole portrait
   if (bgCount >= maxBg) {
     bgMask.fill(0);
   }
@@ -102,7 +107,7 @@ function detectBackground(pixels, width, height) {
 }
 
 /**
- * Load portrait photo, crop to face region at 40x40, and return a 40x40 grid of shade indices:
+ * Load portrait photo, crop cleanly to head/face at 40x40, and return a 40x40 grid of shade indices:
  *   0 = empty background square
  *   1..7 = 7 tonal shades (1 = brightest highlight, 7 = darkest shadow)
  */
@@ -112,10 +117,13 @@ export async function buildPortraitMosaic(photoPath) {
     throw new Error(`Portrait photo not found at ${absPath}`);
   }
 
+  const meta = await sharp(absPath).metadata();
+  const isPortrait = (meta.height || 0) > (meta.width || 0);
+
   const { data, info } = await sharp(absPath)
     .resize(GRID, GRID, {
       fit: "cover",
-      position: sharp.strategy.attention
+      position: isPortrait ? "top" : sharp.strategy.attention
     })
     .removeAlpha()
     .raw()
@@ -152,7 +160,6 @@ export async function buildPortraitMosaic(photoPath) {
         continue;
       }
       const norm = Math.max(0, Math.min(1, (lums[idx] - lo) / span));
-      // Shade 1 = brightest highlight, Shade 7 = darkest shadow
       const shade = Math.max(1, Math.min(7, 7 - Math.floor(norm * 6.999)));
       row.push(shade);
     }
@@ -169,29 +176,12 @@ export async function buildPortraitMosaic(photoPath) {
  */
 export function getMosaicPalette(mode, colors) {
   const palette = colors[mode];
+  if (Array.isArray(palette.mosaic) && palette.mosaic.length === 8) {
+    return palette.mosaic;
+  }
   const empty = palette.squares[0];
   if (mode === "light") {
-    // Light card (#FBF3EC): brightest highlights blend softly near card, dark features are deep crimson
-    return [
-      empty,
-      "#F6CEC8",
-      "#F2A79F",
-      "#EC7B72",
-      "#E1141A",
-      "#B90E14",
-      "#8A0A0E",
-      "#4D0609"
-    ];
+    return [empty, "#C5EBD0", "#96DCA9", "#5CC97D", "#16A34A", "#117D3A", "#0B5829", "#063418"];
   }
-  // Dark card (#140A0B): flipped ramp — brightest highlights pop warmly, dark features sink toward card dark
-  return [
-    empty,
-    "#FFD0CB",
-    "#FF8F8C",
-    "#FF5A5E",
-    "#E1141A",
-    "#AE1218",
-    "#780E14",
-    "#3F0A0E"
-  ];
+  return [empty, "#C7F9D8", "#86F2AD", "#4ADE80", "#22C55E", "#188542", "#12542C", "#0D301C"];
 }

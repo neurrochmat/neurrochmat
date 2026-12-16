@@ -13,7 +13,8 @@ import {
 } from "./svg-utils.mjs";
 
 function pillColor(palette, mode) {
-  return mode === "light" ? "#F4E5DF" : "#221012";
+  if (palette.pill) return palette.pill;
+  return mode === "light" ? "#E7F4EB" : "#102016";
 }
 
 function accentColor(palette, mode) {
@@ -76,7 +77,7 @@ export async function renderHeaderCard(config, mosaicGrid, mode) {
   const palette = config.colors[mode];
   const mosaicColors = getMosaicPalette(mode, config.colors);
   const accent = accentColor(palette, mode);
-  const sheenColor = mode === "light" ? "#FFF7F4" : "#FFE4E1";
+  const sheenColor = mode === "light" ? "#F4FFF7" : "#D6FFE3";
 
   const textUsed = `@${config.username} ${config.role} ${config.location} ${config.shortName}`;
   const fontCss = await buildSubsetFontCss(textUsed);
@@ -102,12 +103,15 @@ export async function renderHeaderCard(config, mosaicGrid, mode) {
     }
   }
 
-  // Right: 5x7 pixel font name on 44x11 contribution-style grid
+  // Right: 5x7 pixel font name on contribution-style grid scaled dynamically to fit right panel
   const nameGrid = buildPixelNameGrid(config.shortName, 44, 11);
   const nOffsetX = 432;
-  const nOffsetY = 56;
-  const nPitch = 18;
-  const nSize = 14;
+  const maxGridWidth = 802;
+  const nPitch = Math.min(18, Math.floor((maxGridWidth / nameGrid.cols) * 10) / 10);
+  const nSize = Number((nPitch * 0.78).toFixed(2));
+  const nRx = nSize >= 12 ? 3 : 2;
+  const gridHeight = (nameGrid.rows - 1) * nPitch + nSize;
+  const nOffsetY = Number((48 + Math.max(0, (204 - gridHeight) / 2)).toFixed(2));
   const nameBgEls = [];
   const nameLitEls = [];
   const nameSheenEls = [];
@@ -118,14 +122,14 @@ export async function renderHeaderCard(config, mosaicGrid, mode) {
     const half = (-nSize / 2).toFixed(2);
     const bgFill = palette.squares[cell.bgLevel];
     nameBgEls.push(
-      `<rect x="${(nOffsetX + cell.col * nPitch).toFixed(2)}" y="${(nOffsetY + cell.row * nPitch).toFixed(2)}" width="${nSize}" height="${nSize}" rx="3" fill="${bgFill}"/>`
+      `<rect x="${(nOffsetX + cell.col * nPitch).toFixed(2)}" y="${(nOffsetY + cell.row * nPitch).toFixed(2)}" width="${nSize}" height="${nSize}" rx="${nRx}" fill="${bgFill}"/>`
     );
     if (cell.isText) {
       nameLitEls.push(
-        `<g transform="translate(${cx},${cy})"><rect class="np np-c${cell.col}" x="${half}" y="${half}" width="${nSize}" height="${nSize}" rx="3" fill="${accent}"/></g>`
+        `<g transform="translate(${cx},${cy})"><rect class="np np-c${cell.col}" x="${half}" y="${half}" width="${nSize}" height="${nSize}" rx="${nRx}" fill="${accent}"/></g>`
       );
       nameSheenEls.push(
-        `<g transform="translate(${cx},${cy})"><rect class="ns ns-c${cell.col}" x="${half}" y="${half}" width="${nSize}" height="${nSize}" rx="3" fill="${sheenColor}"/></g>`
+        `<g transform="translate(${cx},${cy})"><rect class="ns ns-c${cell.col}" x="${half}" y="${half}" width="${nSize}" height="${nSize}" rx="${nRx}" fill="${sheenColor}"/></g>`
       );
     }
   }
@@ -133,8 +137,9 @@ export async function renderHeaderCard(config, mosaicGrid, mode) {
   // Wave classes for mosaic (16 waves, 0..15)
   const waveRules = Array.from({ length: 16 }, (_, i) => `.mw-${i}{animation-delay:${(i * 0.055).toFixed(3)}s;}`).join("");
   // Column classes for pixel name left-to-right build & sweep
-  const colRules = Array.from({ length: 44 }, (_, c) => {
-    const d = (c * 0.024).toFixed(3);
+  const colStep = Math.min(0.024, 1.15 / nameGrid.cols);
+  const colRules = Array.from({ length: nameGrid.cols }, (_, c) => {
+    const d = (c * colStep).toFixed(3);
     return `.np-c${c}{animation-delay:${d}s;}.ns-c${c}{animation-delay:${d}s;}`;
   }).join("");
 

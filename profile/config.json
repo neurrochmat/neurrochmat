@@ -1,6 +1,6 @@
 {
   "username": "neurrochmat",
-  "shortName": "RAHMAT",
+  "shortName": "neurrochmat",
   "role": "Fullstack Web & Mobile · Applied AI, Cloud & IoT",
   "location": "Semarang, Indonesia",
   "photo": "profile/photo.jpg",
@@ -102,18 +102,22 @@
   ],
   "colors": {
     "light": {
-      "card": "#FBF3EC",
-      "border": "#EAD3CC",
-      "text": "#1E0B0C",
-      "secondary": "#7A5E5A",
-      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+      "card": "#F2FAF4",
+      "border": "#CFE5D5",
+      "text": "#0B2014",
+      "secondary": "#4E6E5A",
+      "pill": "#E7F4EB",
+      "squares": ["#E2F0E6", "#A7E3B8", "#5CC97D", "#16A34A", "#0E6B32"],
+      "mosaic": ["#E2F0E6", "#C5EBD0", "#96DCA9", "#5CC97D", "#16A34A", "#117D3A", "#0B5829", "#063418"]
     },
     "dark": {
-      "card": "#140A0B",
-      "border": "#2E1A1C",
-      "text": "#FBF3EC",
-      "secondary": "#A98F8B",
-      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+      "card": "#09130D",
+      "border": "#1B3224",
+      "text": "#EDF9F1",
+      "secondary": "#86A893",
+      "pill": "#102016",
+      "squares": ["#122319", "#134728", "#18763D", "#22C55E", "#5EEB92"],
+      "mosaic": ["#122319", "#C7F9D8", "#86F2AD", "#4ADE80", "#22C55E", "#188542", "#12542C", "#0D301C"]
     }
   }
 }

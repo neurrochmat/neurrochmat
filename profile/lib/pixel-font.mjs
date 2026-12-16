@@ -53,10 +53,11 @@ function seededRandom(seed) {
  * Build a contribution-style square grid containing the shortName in a 5x7 pixel font.
  * Returns { cols, rows, cells } where each cell has { col, row, isText, bgLevel }.
  */
-export function buildPixelNameGrid(shortName, cols = 44, rows = 11) {
-  const text = String(shortName || "DEV").toUpperCase().slice(0, 8);
+export function buildPixelNameGrid(shortName, minCols = 44, rows = 11) {
+  const text = String(shortName || "DEV").toUpperCase().slice(0, 14);
   const glyphs = [...text].map((ch) => FONT_5X7[ch] || FONT_5X7[" "]);
   const textWidth = glyphs.reduce((sum, g, i) => sum + g[0].length + (i > 0 ? 1 : 0), 0);
+  const cols = Math.max(minCols, textWidth + 4);
   const startCol = Math.max(1, Math.floor((cols - textWidth) / 2));
   const startRow = Math.max(1, Math.floor((rows - 7) / 2));
 
