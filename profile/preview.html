@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GitHub Profile Cards Preview — neurrochmat</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: #f6f8fa;
+      color: #1f2328;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 24px;
+      background: #ffffff;
+      border-bottom: 1px solid #d0d7de;
+    }
+    .toolbar h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    button {
+      border: 1px solid #d0d7de;
+      background: #f6f8fa;
+      color: #1f2328;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.active {
+      background: #e1141a;
+      border-color: #e1141a;
+      color: #ffffff;
+    }
+    .stage {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      padding: 24px;
+      flex-wrap: wrap;
+    }
+    .gh-pane {
+      width: 100%;
+      max-width: 896px;
+      border-radius: 8px;
+      padding: 24px;
+      border: 1px solid #d0d7de;
+      background: #ffffff;
+    }
+    .gh-pane.dark {
+      background: #0d1117;
+      border-color: #30363d;
+      color: #e6edf3;
+    }
+    .pane-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+      opacity: 0.7;
+    }
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+    .row-2 {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      gap: 1.5%;
+    }
+    .row-4 {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      gap: 2%;
+    }
+    .w-100 { width: 100%; display: block; }
+    .w-49 { width: 49%; display: block; }
+    .w-23 { width: 23.5%; display: block; }
+    a.card-link { display: block; text-decoration: none; }
+    .w-49 img, .w-23 img, .w-100 img { width: 100%; height: auto; display: block; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <h1>GitHub Profile README Preview (896px GitHub width)</h1>
+    <div class="controls">
+      <button id="btn-both" class="active" onclick="setMode('both')">Side-by-Side</button>
+      <button id="btn-light" onclick="setMode('light')">Light Only</button>
+      <button id="btn-dark" onclick="setMode('dark')">Dark Only</button>
+      <button onclick="reloadCards()">Replay Animations</button>
+    </div>
+  </div>
+
+  <div class="stage">
+    <section id="pane-light" class="gh-pane light"></section>
+    <section id="pane-dark" class="gh-pane dark"></section>
+  </div>
+
+  <script>
+    let configData = null;
+
+    function buildPaneHtml(mode, ts) {
+      const projects = (configData.projects || []).slice(0, 4);
+      const links = (configData.links || []).slice(0, 4);
+      const src = (name) => `/profile/cards/${name}-${mode}.svg?t=${ts}`;
+
+      return `
+        <div class="pane-label">${mode} mode · GitHub README width (896px)</div>
+        <div class="stack">
+          <div class="w-100"><img src="${src('header')}" alt="Header" /></div>
+          <div class="w-100"><img src="${src('about')}" alt="About" /></div>
+          <div class="w-100"><img src="${src('stack')}" alt="Stack" /></div>
+          <div class="row-2">
+            <div class="w-49"><img src="${src('stats')}" alt="Stats" /></div>
+            <div class="w-49"><img src="${src('languages')}" alt="Languages" /></div>
+          </div>
+          <div class="w-100"><img src="${src('streak')}" alt="Streak" /></div>
+          <div class="w-100"><img src="${src('projects-heading')}" alt="Projects" /></div>
+          <div class="row-2">
+            ${projects.slice(0, 2).map((p, i) => `
+              <a class="card-link w-49" href="${p.url}" target="_blank" rel="noreferrer">
+                <img src="${src('project-' + (i + 1))}" alt="${p.name}" />
+              </a>
+            `).join("")}
+          </div>
+          <div class="row-2">
+            ${projects.slice(2, 4).map((p, i) => `
+              <a class="card-link w-49" href="${p.url}" target="_blank" rel="noreferrer">
+                <img src="${src('project-' + (i + 3))}" alt="${p.name}" />
+              </a>
+            `).join("")}
+          </div>
+          <div class="row-4">
+            ${links.map((l, i) => `
+              <a class="card-link w-23" href="${l.url}" target="_blank" rel="noreferrer">
+                <img src="${src('link-' + (i + 1))}" alt="${l.label}" />
+              </a>
+            `).join("")}
+          </div>
+          <div class="w-100"><img src="${src('footer')}" alt="Footer" /></div>
+        </div>
+      `;
+    }
+
+    function reloadCards() {
+      if (!configData) return;
+      const ts = Date.now();
+      document.getElementById("pane-light").innerHTML = buildPaneHtml("light", ts);
+      document.getElementById("pane-dark").innerHTML = buildPaneHtml("dark", ts);
+    }
+
+    function setMode(mode) {
+      const light = document.getElementById("pane-light");
+      const dark = document.getElementById("pane-dark");
+      light.classList.toggle("hidden", mode === "dark");
+      dark.classList.toggle("hidden", mode === "light");
+      document.getElementById("btn-both").classList.toggle("active", mode === "both");
+      document.getElementById("btn-light").classList.toggle("active", mode === "light");
+      document.getElementById("btn-dark").classList.toggle("active", mode === "dark");
+    }
+
+    fetch("/profile/config.json?t=" + Date.now())
+      .then((r) => r.json())
+      .then((cfg) => {
+        configData = cfg;
+        reloadCards();
+      });
+  </script>
+</body>
+</html>

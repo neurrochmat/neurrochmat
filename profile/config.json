@@ -1,0 +1,119 @@
+{
+  "username": "neurrochmat",
+  "shortName": "RAHMAT",
+  "role": "Fullstack Web & Mobile · Applied AI, Cloud & IoT",
+  "location": "Semarang, Indonesia",
+  "photo": "profile/photo.jpg",
+  "about": [
+    {
+      "message": "build: SentraKriya multi-vendor platform + RAG AI",
+      "date": "today"
+    },
+    {
+      "message": "learn: Kubernetes ops & on-device Edge ML pipelines",
+      "date": "this week"
+    },
+    {
+      "message": "ship: Smart Village GIS & Sirkular API at Citiasia",
+      "date": "last month"
+    },
+    {
+      "message": "init: started Informatics Engineering at Polines",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "PHP", "icon": "php" },
+    { "name": "Python", "icon": "python" },
+    { "name": "Dart", "icon": "dart" },
+    { "name": "Laravel", "icon": "laravel" },
+    { "name": "Next.js", "icon": "nextdotjs" },
+    { "name": "React", "icon": "react" },
+    { "name": "Flutter", "icon": "flutter" },
+    { "name": "Tailwind", "icon": "tailwindcss" },
+    { "name": "PostgreSQL", "icon": "postgresql" },
+    { "name": "MySQL", "icon": "mysql" },
+    { "name": "Redis", "icon": "redis" },
+    { "name": "Docker", "icon": "docker" },
+    { "name": "Kubernetes", "icon": "kubernetes" },
+    { "name": "TensorFlow", "icon": "tensorflow" }
+  ],
+  "projects": [
+    {
+      "name": "neurrochmat-portfolio",
+      "url": "https://github.com/neurrochmat/neurrochmat-portfolio",
+      "description": "Creative scrapbook developer portfolio with interactive UI and motion.",
+      "language": "TypeScript",
+      "languageColor": "#3178C6",
+      "tags": ["Next.js", "UI/UX", "Portfolio"]
+    },
+    {
+      "name": "waste-detector",
+      "url": "https://github.com/neurrochmat/waste-detector",
+      "description": "Offline real-time organic and inorganic waste classifier with on-device ML.",
+      "language": "Dart",
+      "languageColor": "#00B4AB",
+      "tags": ["Flutter", "TFLite", "Edge ML"]
+    },
+    {
+      "name": "smart_irrigation_app",
+      "url": "https://github.com/neurrochmat/smart_irrigation_app",
+      "description": "IoT soil moisture monitoring and automated pump control with cloud sync.",
+      "language": "C++",
+      "languageColor": "#F34B7D",
+      "tags": ["ESP32", "Firebase", "IoT"]
+    },
+    {
+      "name": "Arena-Connect",
+      "url": "https://github.com/neurrochmat/Arena-Connect",
+      "description": "Sports venue reservation mobile app backed by a conflict-locked REST API.",
+      "language": "Dart",
+      "languageColor": "#00B4AB",
+      "tags": ["Flutter", "Laravel", "MySQL"]
+    }
+  ],
+  "links": [
+    {
+      "label": "Instagram",
+      "handle": "@neurrochmat",
+      "url": "https://instagram.com/neurrochmat",
+      "icon": "instagram"
+    },
+    {
+      "label": "GitHub",
+      "handle": "@neurrochmat",
+      "url": "https://github.com/neurrochmat",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "handle": "in/neurrochmat",
+      "url": "https://linkedin.com/in/neurrochmat",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Email",
+      "handle": "neurrochmat6@gmail.com",
+      "url": "mailto:neurrochmat6@gmail.com",
+      "icon": "mail"
+    }
+  ],
+  "colors": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondary": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondary": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}
